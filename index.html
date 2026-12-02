@@ -164,6 +164,7 @@ footer .sig::after{content:" ✦";color:var(--gold)}
 @keyframes eq{from{height:3px}to{height:14px}}
 .music.wait{animation:ping 1.6s ease-in-out infinite}
 @keyframes ping{0%,100%{box-shadow:0 12px 30px rgba(60,0,0,.25),0 0 0 0 rgba(209,42,47,.45)}50%{box-shadow:0 12px 30px rgba(60,0,0,.25),0 0 0 12px rgba(209,42,47,0)}}
+@media(max-width:600px){.music{padding:0 7px}.music #mlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){.music .eq i,.music.wait{animation:none!important}}
 </style>
 </head>
