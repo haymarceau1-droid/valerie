@@ -153,6 +153,18 @@ footer .sig::after{content:" ✦";color:var(--gold)}
   .bulb,.bauble,.spark,.flake,.page,.name,.kicker,.figure>img,.base,.gift2,.say,.copy{animation:none!important}
   .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* ---------- musique ---------- */
+.music{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 18px 0 8px;border-radius:99px;border:0;background:#fff;color:var(--ink);font:600 15px Outfit,sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(60,0,0,.25)}
+.music .ic{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.music .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.music .eq i{width:3px;background:#fff;border-radius:2px;height:4px}
+.music.on .eq i{animation:eq .8s ease-in-out infinite alternate}
+.music.on .eq i:nth-child(2){animation-delay:-.3s}.music.on .eq i:nth-child(3){animation-delay:-.55s}
+@keyframes eq{from{height:3px}to{height:14px}}
+.music.wait{animation:ping 1.6s ease-in-out infinite}
+@keyframes ping{0%,100%{box-shadow:0 12px 30px rgba(60,0,0,.25),0 0 0 0 rgba(209,42,47,.45)}50%{box-shadow:0 12px 30px rgba(60,0,0,.25),0 0 0 12px rgba(209,42,47,0)}}
+@media(prefers-reduced-motion:reduce){.music .eq i,.music.wait{animation:none!important}}
 </style>
 </head>
 <body>
@@ -283,6 +295,8 @@ footer .sig::after{content:" ✦";color:var(--gold)}
     <span class="sig">Ton Secret Santa</span>
   </footer>
 </div>
+
+<button class="music wait" id="music" aria-pressed="false"><span class="ic"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span id="mlabel">Lancer la musique</span></button>
 
 <script src="phrases.js"></script>
 <script>
@@ -422,6 +436,93 @@ footer .sig::after{content:" ✦";color:var(--gold)}
     }
   }
   $('copy').addEventListener('click', () => burst($('copy')));
+
+  /* ---------- musique de Noël (airs traditionnels, joués en direct) ---------- */
+  const N = n => { const m = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }; return 440 * 2 ** ((m[n[0]] + (n[1] === '#' ? 1 : 0) + 12 * (+n.slice(-1) + 1) - 69) / 12); };
+  // [note, durée en temps]
+  const JINGLE = [['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
+    ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],
+    ['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
+    ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['G5',1],['G5',1],['F5',1],['D5',1],['C5',4]];
+  const JBASS = ['C3','C3','C3','C3','F3','C3','D3','G3','C3','C3','C3','C3','F3','C3','G3','C3'];
+  const WISH = [['G4',1],['C5',1],['C5',.5],['D5',.5],['C5',.5],['B4',.5],['A4',1],['A4',1],['A4',1],['D5',1],['D5',.5],['E5',.5],['D5',.5],['C5',.5],['B4',1],['G4',1],['G4',1],
+    ['E5',1],['E5',.5],['F5',.5],['E5',.5],['D5',.5],['C5',1],['A4',1],['G4',.5],['G4',.5],['A4',1],['D5',1],['B4',1],['C5',3]];
+  const WBASS = ['C3','F3','D3','G3','E3','A2','G2','C3'];
+  const SONGS = [{ mel: JINGLE, bass: JBASS, bar: 4, pick: 0, bpm: 132 }, { mel: WISH, bass: WBASS, bar: 3, pick: 1, bpm: 112 }];
+
+  let ac = null, master = null, playing = false, schedT = 0, songI = 0, noteI = 0, beatPos = 0, loopTimer = null;
+  const btn = $('music'), lab = $('mlabel');
+  let wanted = true;
+  try { wanted = localStorage.getItem('valerie-music') !== 'off'; } catch (e) {}
+
+  function bell(t, f, dur, vol) {
+    const o1 = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+    o1.type = 'sine'; o2.type = 'triangle'; o1.frequency.value = f; o2.frequency.value = f * 2;
+    const g2 = ac.createGain(); g2.gain.value = .25;
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0008, t + Math.max(.5, dur * 1.6));
+    o1.start(t); o2.start(t); o1.stop(t + dur * 1.7 + .6); o2.stop(t + dur * 1.7 + .6);
+  }
+  function bass(t, f, dur) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(master);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.start(t); o.stop(t + dur + .05);
+  }
+  function jingle(t) { // petits grelots
+    const len = .06, buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * (1 - k / d.length) ** 3;
+    const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
+    hp.type = 'highpass'; hp.frequency.value = 7000; g.gain.value = .05;
+    src.buffer = buf; src.connect(hp); hp.connect(g); g.connect(master); src.start(t);
+  }
+  function schedule() {
+    while (playing && schedT < ac.currentTime + .4) {
+      const S = SONGS[songI], spb = 60 / S.bpm;
+      if (noteI >= S.mel.length) { songI = (songI + 1) % SONGS.length; noteI = 0; beatPos = 0; schedT += spb * 2; continue; }
+      const [n, b] = S.mel[noteI];
+      bell(schedT, N(n), b * spb, .22);
+      // basse et grelots sur les temps forts
+      for (let bt = Math.ceil(beatPos - 1e-6); bt < beatPos + b - 1e-6; bt++) {
+        const tb = schedT + (bt - beatPos) * spb, rel = bt - S.pick;
+        if (rel >= 0 && rel % S.bar === 0) { const root = S.bass[Math.floor(rel / S.bar) % S.bass.length]; bass(tb, N(root), S.bar * spb * .9); }
+        if (S === SONGS[0] && rel >= 0) jingle(tb + spb / 2);
+      }
+      schedT += b * spb; beatPos += b; noteI++;
+    }
+  }
+  function setUI() {
+    btn.classList.toggle('on', playing); btn.setAttribute('aria-pressed', playing);
+    btn.classList.toggle('wait', !playing && wanted);
+    lab.textContent = playing ? 'Couper la musique' : 'Lancer la musique';
+  }
+  async function start() {
+    try {
+      if (!ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        master = ac.createGain(); master.gain.value = .7;
+        const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
+      }
+      await ac.resume();
+      if (ac.state !== 'running') return false;
+      if (!playing) { playing = true; schedT = ac.currentTime + .1; loopTimer = setInterval(schedule, 100); schedule(); }
+      setUI(); return true;
+    } catch (e) { return false; }
+  }
+  function stop() { playing = false; clearInterval(loopTimer); if (ac) ac.suspend(); setUI(); }
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (playing) { wanted = false; stop(); } else { wanted = true; start(); }
+    try { localStorage.setItem('valerie-music', wanted ? 'on' : 'off'); } catch (err) {}
+  });
+  // tentative au chargement, sinon au premier geste
+  const firstGesture = e => { if (e.target.closest && e.target.closest('#music')) return; if (wanted && !playing) start(); };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, firstGesture, { once: true, passive: true }));
+  if (wanted) start();
+  setUI();
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (playing) ac.resume(); });
 }
 </script>
 </body>
