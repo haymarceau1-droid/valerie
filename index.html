@@ -32,7 +32,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-s
 .name{position:absolute;left:0;right:0;top:clamp(110px,13vw,140px);text-align:center;font:400 clamp(120px,19vw,240px)/1 Yellowtail,cursive;z-index:0;text-shadow:0 6px 30px rgba(0,0,0,.12);pointer-events:none}
 .figure{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:clamp(230px,26vw,320px);z-index:1}
 .figure img{display:block;width:100%;height:auto;margin-bottom:-9%;filter:drop-shadow(0 18px 26px rgba(80,0,0,.35))}
-.gift{position:relative;display:block;width:104%;margin-left:-6%;height:auto;z-index:1;filter:drop-shadow(0 -4px 12px rgba(80,0,0,.18))}
+.base{position:relative;width:104%;margin-left:-6%;z-index:1}
+.gift{display:block;width:100%;height:auto;filter:drop-shadow(0 -4px 12px rgba(80,0,0,.18))}
+.gift2{position:absolute;left:-8%;bottom:92%;width:29%;height:auto;filter:drop-shadow(4px 8px 10px rgba(60,0,0,.3))}
 .say{position:absolute;right:clamp(36px,4.5vw,64px);bottom:clamp(36px,5vw,56px);width:min(400px,31%);z-index:2;background:#fff;color:var(--ink);border-radius:28px 28px 28px 8px;padding:clamp(22px,2.4vw,32px);box-shadow:0 24px 50px rgba(80,0,0,.3)}
 .say::before{content:"";position:absolute;left:-14px;bottom:26px;border:14px solid transparent;border-right-color:#fff;border-left:0}
 .say .date{display:flex;align-items:center;gap:8px;font:600 14px/1 Outfit,sans-serif;color:var(--red);margin:0 0 14px}
@@ -127,7 +129,8 @@ footer .sig{font:400 28px/1 Yellowtail,cursive;color:var(--red)}
 
     <div class="figure">
       <img src="assets/valerie.webp" width="842" height="1264" alt="Illustration de Valérie, souriante, en veste bleu marine">
-      <svg class="gift" viewBox="0 0 400 150" aria-hidden="true">
+      <div class="base">
+        <svg class="gift" viewBox="0 0 400 150" aria-hidden="true">
         <rect x="18" y="34" width="364" height="116" rx="10" fill="#fff"/>
         <rect x="18" y="34" width="364" height="116" rx="10" fill="url(#gshade)"/>
         <rect x="0" y="10" width="400" height="38" rx="10" fill="#fff"/>
@@ -142,6 +145,17 @@ footer .sig{font:400 28px/1 Yellowtail,cursive;color:var(--red)}
           <linearGradient id="rshade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
         </defs>
       </svg>
+        <svg class="gift2" viewBox="0 0 120 170" aria-hidden="true">
+          <rect x="8" y="46" width="104" height="124" rx="6" fill="#1f7a4d"/>
+          <rect x="8" y="46" width="104" height="124" rx="6" fill="url(#g2shade)"/>
+          <rect x="0" y="28" width="120" height="24" rx="6" fill="#26905b"/>
+          <rect x="48" y="28" width="24" height="142" fill="#f0c35a"/>
+          <rect x="0" y="48" width="120" height="5" fill="#000" opacity=".12"/>
+          <path d="M60 30C40 2 14 10 24 24c6 8 24 8 36 6zm0 0c20-28 46-20 36-6-6 8-24 8-36 6z" fill="#e0aa35"/>
+          <circle cx="60" cy="28" r="7" fill="#c98f22"/>
+          <defs><linearGradient id="g2shade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
+        </svg>
+      </div>
     </div>
 
     <button class="copy" id="copy">Copier la phrase
