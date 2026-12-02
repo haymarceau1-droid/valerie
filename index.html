@@ -319,9 +319,11 @@ footer .sig::after{content:" ✦";color:var(--gold)}
   function phrase(u) {
     const sp = window.SPECIAUX[iso(u)];
     if (sp) return sp;
-    const n = Math.round((endU - u) / DAY), A = window.AVENT, P = window.PHRASES;
-    if (n >= 1 && n <= A.length) return A[n - 1];
-    return P[((n - A.length - 1) % P.length + P.length) % P.length];
+    const dow = new Date(u).getUTCDay();            // 0 = dimanche … 6 = samedi
+    const n = Math.round((endU - u) / DAY), A = window.AVENT;
+    if (n >= 1 && n <= A.length && dow >= 2 && dow <= 4) return A[n - 1];   // phrases de Noël, mardi à jeudi
+    const pool = window.PHRASES_JOUR[dow];
+    return pool[Math.floor((u - firstU) / (7 * DAY)) % pool.length];
   }
 
   function toast(t) {
