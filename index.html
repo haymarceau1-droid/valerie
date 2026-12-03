@@ -27,6 +27,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-s
 .pines{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;z-index:-1;opacity:.55}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:46px clamp(18px,3vw,34px) 22px clamp(18px,9vw,110px)}
 .logo{font:400 30px/1 Yellowtail,cursive}
+.bar-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.chip.alt{background:#fff;color:var(--red);text-decoration:none;font-weight:600}
+.chip.alt:hover{background:#fff4f3}
 .chip{background:var(--red2);border-radius:99px;padding:9px 16px;font-weight:500;font-size:15px;white-space:nowrap}
 .kicker{position:absolute;left:0;right:0;top:clamp(100px,10vw,118px);right:48%;text-align:center;font:400 clamp(20px,2.4vw,30px)/1.2 Fraunces,Georgia,serif}
 .name{position:absolute;left:0;right:0;top:clamp(124px,14vw,152px);text-align:center;font:400 clamp(120px,19vw,240px)/1 Yellowtail,cursive;z-index:0;text-shadow:0 6px 30px rgba(0,0,0,.12);pointer-events:none}
@@ -167,10 +170,23 @@ footer .sig::after{content:" ✦";color:var(--gold)}
 @media(max-width:600px){.music{padding:0 7px}.music #mlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){.music .eq i,.music.wait{animation:none!important}}
 </style>
+<link rel="stylesheet" href="jeux/jeux.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="p0" viewBox="0 0 48 48"><rect x="19" y="5" width="10" height="8" rx="2" fill="#f4c54f"/><circle cx="24" cy="28" r="16" fill="#e23b43"/><path d="M9 29q15 8 30 0" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/><circle cx="17" cy="21" r="4.5" fill="#fff" opacity=".45"/></symbol>
+    <symbol id="p1" viewBox="0 0 48 48"><polygon points="24,3 30,17.5 45.5,18.7 33.7,28.9 37.4,44 24,35.8 10.6,44 14.3,28.9 2.5,18.7 18,17.5" fill="#f4c54f" stroke="#d99a1f" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="p2" viewBox="0 0 48 48"><path d="M24 3 35 18H13z" fill="#34b273"/><path d="M24 12 39 31H9z" fill="#2a9d64"/><path d="M24 22 43 42H5z" fill="#1f8754"/><rect x="21" y="41" width="6" height="5" rx="1" fill="#9a6a35"/><circle cx="24" cy="4" r="2.5" fill="#f4c54f"/></symbol>
+    <symbol id="p3" viewBox="0 0 48 48"><rect x="7" y="19" width="34" height="25" rx="3" fill="#5aa0ee"/><rect x="5" y="13" width="38" height="9" rx="3" fill="#7bb6f5"/><rect x="21" y="13" width="6" height="31" fill="#f4c54f"/><path d="M24 13c-8-10-17-3-12 1 3 2 9 1 12-1zm0 0c8-10 17-3 12 1-3 2-9 1-12-1z" fill="#f4c54f"/></symbol>
+    <symbol id="p4" viewBox="0 0 48 48"><path d="M13 24 3 14v20zM35 24l10-10v20z" fill="#f59ac6"/><ellipse cx="24" cy="24" rx="13" ry="11" fill="#ee5fa7"/><path d="M16 16q5 8 0 16M24 13q5 11 0 22M32 16q5 8 0 16" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/></symbol>
+    <symbol id="p5" viewBox="0 0 48 48"><g stroke="#e6f6ff" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19"/><path d="M18 9l6 5 6-5M18 39l6-5 6 5M5 22l8 1-2 8M43 26l-8-1 2-8M5 26l8-1-2-8M43 22l-8 1 2 8"/></g></symbol>
+    <symbol id="p6" viewBox="0 0 48 48"><path d="M24 5c-1.5 0-2.5 1-2.5 2.5C16 9.5 13 15 13 22c0 6-3 8-5 10h32c-2-2-5-4-5-10 0-7-3-12.5-8.5-14.5C26.5 6 25.5 5 24 5z" fill="#f4c54f" stroke="#d99a1f" stroke-width="1.5"/><circle cx="24" cy="38" r="4.5" fill="#d99a1f"/></symbol>
+    <symbol id="p7" viewBox="0 0 48 48"><path d="M15 44V17a9 9 0 0 1 18 0v4" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M15 44V17a9 9 0 0 1 18 0v4" fill="none" stroke="#e23b43" stroke-width="8" stroke-linecap="round" stroke-dasharray="5 6"/></symbol>
+    <symbol id="pb" viewBox="0 0 48 48"><path d="M24 4c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20 12-2 18-8 20-20z" fill="currentColor"/></symbol>
+    <symbol id="ic-mots" viewBox="0 0 32 32"><g fill="#fff"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="12" y="3" width="8" height="8" rx="1.5" opacity=".5"/><rect x="21" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="12" width="8" height="8" rx="1.5" opacity=".5"/><rect x="12" y="12" width="8" height="8" rx="1.5" fill="#f4c54f"/><rect x="21" y="12" width="8" height="8" rx="1.5" opacity=".5"/><rect x="3" y="21" width="8" height="8" rx="1.5"/><rect x="12" y="21" width="8" height="8" rx="1.5" opacity=".5"/><rect x="21" y="21" width="8" height="8" rx="1.5"/></g></symbol>
+    <symbol id="ic-sd" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M11.700 3v26M20.300 3v26M3 11.700h26M3 20.300h26" stroke="#fff" stroke-width="1.500" opacity=".7"/><circle cx="16" cy="16" r="3" fill="#f4c54f"/><circle cx="7.300" cy="7.300" r="2" fill="#fff"/><circle cx="24.700" cy="24.700" r="2" fill="#fff"/></symbol>
+    <symbol id="ic-mm" viewBox="0 0 32 32"><rect x="3" y="7" width="14" height="19" rx="3" fill="#e23b43" transform="rotate(-8 10 16)"/><rect x="15" y="6" width="14" height="19" rx="3" fill="#f4c54f" transform="rotate(8 22 16)"/></symbol>
     <symbol id="pine" viewBox="0 0 60 120"><path d="M30 0 42 28h-6l12 26h-7l14 30h-9l14 30H34v6h-8v-6H0l14-30H5l14-30h-7l12-26h-6z"/></symbol>
     <symbol id="star4" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="currentColor"/></symbol>
     <symbol id="flk" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M32 4v56M8 18l48 28M8 46l48-28"/><path d="M24 8l8 8 8-8M24 56l8-8 8 8M6 28l11-3-3-11M58 36l-11 3 3 11M6 36l11 3-3 11M58 28l-11-3 3-11"/></g></symbol>
@@ -202,7 +218,7 @@ footer .sig::after{content:" ✦";color:var(--gold)}
     <svg class="spark" style="left:58%;top:70%;--s:13px;--d:1.1s"><use href="#star4"/></svg>
     <div class="bar">
       <span class="logo">Le calendrier de Valérie</span>
-      <span class="chip" id="count">J-0 avant Noël</span>
+      <div class="bar-r"><a class="chip alt" href="#jeux">Salle de jeux</a><span class="chip" id="count">J-0 avant Noël</span></div>
     </div>
 
     <div class="kicker">Une phrase chaque jour pour</div>
@@ -282,6 +298,23 @@ footer .sig::after{content:" ✦";color:var(--gold)}
     </div>
   </section>
 
+  <section class="jeux" id="jeux" aria-label="Salle de jeux">
+    <div class="jeux-head reveal">
+      <h2>La salle de <em>jeux</em></h2>
+      <p>Quatre jeux pour les petites pauses de la journée. Chacun garde ton record, à toi de le battre.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Choisir un jeu">
+      <button class="tab" role="tab" id="t-match3" data-g="match3" aria-selected="true" aria-controls="g-match3" type="button"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#p0"/></svg></span><span>Trio de Noël<small>Aligne 3 décorations</small></span></button>
+      <button class="tab" role="tab" id="t-mots" data-g="mots" aria-selected="false" aria-controls="g-mots" tabindex="-1" type="button"><span class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-mots"/></svg></span><span>Mots fléchés<small>4 grilles à remplir</small></span></button>
+      <button class="tab" role="tab" id="t-sudoku" data-g="sudoku" aria-selected="false" aria-controls="g-sudoku" tabindex="-1" type="button"><span class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-sd"/></svg></span><span>Sudoku<small>3 niveaux</small></span></button>
+      <button class="tab" role="tab" id="t-memory" data-g="memory" aria-selected="false" aria-controls="g-memory" tabindex="-1" type="button"><span class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-mm"/></svg></span><span>Memory<small>8 paires à retrouver</small></span></button>
+    </div>
+    <div class="panel" role="tabpanel" id="g-match3" aria-labelledby="t-match3"></div>
+    <div class="panel" role="tabpanel" id="g-mots" aria-labelledby="t-mots" hidden></div>
+    <div class="panel" role="tabpanel" id="g-sudoku" aria-labelledby="t-sudoku" hidden></div>
+    <div class="panel" role="tabpanel" id="g-memory" aria-labelledby="t-memory" hidden></div>
+  </section>
+
   <section class="trip reveal">
     <svg class="flake" style="right:3%;top:12%;width:48px;height:48px" aria-hidden="true"><use href="#flk"/></svg>
     <h2>Le voyage jusqu'à Noël 2027</h2>
@@ -300,6 +333,11 @@ footer .sig::after{content:" ✦";color:var(--gold)}
 <button class="music wait" id="music" aria-pressed="false"><span class="ic"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span id="mlabel">Lancer la musique</span></button>
 
 <script src="phrases.js"></script>
+<script src="jeux/mots-data.js"></script>
+<script src="jeux/match3.js"></script>
+<script src="jeux/mots.js"></script>
+<script src="jeux/sudoku.js"></script>
+<script src="jeux/memory.js"></script>
 <script>
 {
   const END = [2027, 12, 25], FIRST = [2026, 12, 1];
@@ -438,6 +476,7 @@ footer .sig::after{content:" ✦";color:var(--gold)}
       document.body.appendChild(p); setTimeout(() => p.remove(), 950);
     }
   }
+  window.festif = { burst };
   $('copy').addEventListener('click', () => burst($('copy')));
 
   /* ---------- musique de Noël (airs traditionnels, joués en direct) ---------- */
@@ -528,5 +567,6 @@ footer .sig::after{content:" ✦";color:var(--gold)}
   document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (playing) ac.resume(); });
 }
 </script>
+<script src="jeux/hub.js"></script>
 </body>
 </html>
